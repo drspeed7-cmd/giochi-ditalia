@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'de.mario.giochi'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.mario.giochi'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        // fester Schlüssel im Repo, damit neue Versionen ohne Deinstallieren drüber installiert werden können
+        giochi {
+            storeFile file('giochi.keystore')
+            storePassword 'giochi2026'
+            keyAlias 'giochi'
+            keyPassword 'giochi2026'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.giochi
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

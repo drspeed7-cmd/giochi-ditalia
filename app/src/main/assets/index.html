@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#5c0f1f">
+<title>Giochi d'Italia</title>
+<style>
+@font-face{font-family:Cinzel;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cinzel-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Cinzel;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-italic.woff2) format('woff2')}
+</style>
+<style>
+/* VOICE: elegant, nocturnal, a little glamorous — the gaming salon of a Venetian palazzo
+   IDEA: Casinò di Venezia: green baize tables, velvet bordeaux drapes, gilded trim, a carnival mask
+   PICTURE: each game's table as a gold-rimmed baize surface; the menu as velvet game plaques
+   COLOUR/TYPE: baize green dominant, bordeaux velvet support, gold accent; Cinzel + Cormorant Garamond
+   LAYOUT: menu of four games; every game = velvet top bar, baize table, gold thumb controls */
+:root{color-scheme:dark;--felt:#0f5132;--felt2:#083a23;--vel:#5c0f1f;--vel2:#360812;--gold:#d8b45a;--gold2:#f3dc95;--goldd:#8a6a24;--ink:#2a0a10;--ivory:#fffaf0;--side:#d7c49a;--paper:#fbf5e6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ivory);font:17px/1.4 "Cormorant Garamond",Georgia,serif;overflow:hidden;user-select:none;-webkit-user-select:none;
+  background-color:var(--felt);
+  background-image:radial-gradient(130% 90% at 50% 40%,rgba(40,140,90,.35),rgba(0,0,0,.55) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.view{display:none;flex-direction:column;height:100%}
+.view.on{display:flex}
+.velvet{background-color:var(--vel);background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4c5 8 5 12 0 20c-5-8-5-12 0-20zM24 24c8 5 12 5 20 0c-8-5-12-5-20 0zM24 24c-8 5-12 5-20 0c8-5 12-5 20 0zM24 24c5 8 5 12 0 20c-5-8-5-12 0-20z' fill='%23d8b45a' fill-opacity='.08'/%3E%3C/svg%3E")}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;color:#fff}
+.top .stats{margin-left:auto}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:rgba(0,0,0,.2);color:var(--gold2);font:700 24px/1 Cinzel,serif;padding:0;box-shadow:none;min-height:0;max-width:none}
+.tri{font:700 clamp(20px,5.5vw,30px)/1.05 Cinzel,serif;margin:0;letter-spacing:.04em;
+  background:linear-gradient(90deg,#009246 0 36%,#ffffff 36% 64%,#ce2b37 64% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:.8px var(--gold2);filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+.wave{height:7px;flex:none;position:relative;z-index:5;background:linear-gradient(var(--goldd),var(--gold2) 30%,var(--gold) 55%,var(--goldd));box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.stats{display:flex;gap:8px;font:700 17px Cinzel,serif;white-space:nowrap;color:var(--gold2)}
+.stats>div{background:rgba(0,0,0,.35);border:1.5px solid var(--gold);border-radius:8px;padding:2px 9px;text-align:center}
+.stats small{font:700 12px "Cormorant Garamond",serif;color:#e9d8b0;display:block;margin-top:-3px}
+nav{display:flex;gap:8px;padding:8px 12px 12px;justify-content:center;flex:none}
+button{font:700 16px Cinzel,serif;color:var(--ink);background:linear-gradient(180deg,var(--gold2),var(--gold) 45%,#b8923c);border:1px solid #f8e7b0;border-radius:10px;min-height:48px;padding:0 14px;
+  box-shadow:0 3px 0 var(--goldd),0 6px 14px rgba(0,0,0,.45);cursor:pointer;flex:1 1 0;max-width:170px;letter-spacing:.03em}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--goldd)}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button:disabled{opacity:.45;pointer-events:none}
+button.ghost{background:linear-gradient(180deg,#7a1a2c,var(--vel2));color:var(--gold2);border:1.5px solid var(--gold);box-shadow:0 3px 0 #22040b,0 6px 14px rgba(0,0,0,.45)}
+.msg{text-align:center;font-size:17px;min-height:24px;color:var(--gold2);font-weight:700;font-style:italic;text-shadow:0 1px 3px rgba(0,0,0,.8);padding:0 12px;flex:none}
+
+/* ---- Menü ---- */
+#v-hub{overflow-y:auto}
+.hero{padding:20px 20px 18px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center}
+.hero .mask{width:min(150px,38vw);height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));margin-bottom:6px}
+.hero .tri{font-size:clamp(34px,10vw,56px)}
+.hero p{margin:6px 0 0;font-size:19px;color:var(--gold2);font-style:italic;letter-spacing:.04em}
+.hero .orn{width:220px;max-width:70%;height:14px;margin-top:8px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding:22px 16px 28px;max-width:1000px;margin:0 auto;width:100%}
+.game{display:flex;align-items:center;gap:14px;text-align:left;color:#f5ead0;border-radius:14px;padding:12px 14px;max-width:none;min-height:0;font:inherit;letter-spacing:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.25)),var(--vel);border:1.5px solid var(--gold);
+  box-shadow:inset 0 0 0 4px var(--vel),inset 0 0 0 5px rgba(216,180,90,.5),0 10px 22px rgba(0,0,0,.5)}
+.game .pic{flex:none;width:96px;height:96px;position:relative}
+.game .pic>*{position:absolute;width:52px;filter:drop-shadow(1px 3px 3px rgba(0,0,0,.5))}
+.game h3{font:700 21px/1.1 Cinzel,serif;margin:0 0 3px;color:var(--gold2)}
+.game p{margin:0;font-size:16px;line-height:1.3}
+.game .tag{display:inline-block;margin-top:5px;font-weight:700;font-size:14px;color:var(--gold)}
+
+/* ---- Mahjong ---- */
+.area{flex:1;position:relative;overflow:hidden}
+#mjBoard{position:absolute;left:0;top:0}
+.t{position:absolute;border-radius:calc(var(--w)*.13);background:linear-gradient(150deg,var(--ivory) 0%,#f3e8cf 100%);
+  box-shadow:var(--d) var(--d) 0 var(--side),calc(var(--d)*1.2) calc(var(--d)*1.2) 0 #a88d5c,calc(var(--d)*1.6) calc(var(--d)*1.8) 6px rgba(0,0,0,.6);
+  border:1px solid #e6d6ae;cursor:pointer;transition:opacity .25s,transform .25s,filter .2s}
+.t svg{width:100%;height:100%;display:block}
+.t.sel{background:linear-gradient(150deg,#fff4cc,var(--gold));border-color:var(--goldd);transform:translate(-2px,-3px)}
+.t.hint{animation:pulse .9s ease-in-out 3}
+.t.no{animation:shake .3s}
+.t.gone{opacity:0;transform:scale(.6) translateY(-10px);pointer-events:none}
+.dim .t.blk{filter:brightness(.78)}
+@keyframes pulse{50%{background:#f3dc95;transform:translateY(-3px)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+/* ---- Karten ---- */
+.cd{width:var(--cw,70px);aspect-ratio:60/96;border-radius:9%;flex:none;position:relative;filter:drop-shadow(1px 3px 3px rgba(0,0,0,.35));transition:transform .2s}
+.cd svg{width:100%;height:100%;display:block}
+.tbl{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 4px;min-height:0;overflow-y:auto}
+.crow{display:flex;justify-content:center;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.opp{--cw:clamp(38px,10vw,54px)}
+.opp .cd+.cd{margin-left:calc(var(--cw)*-.45)}
+.who{color:#f5ead0;font-family:Cinzel,serif;font-size:15px;font-weight:700;text-align:center;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.who b{color:var(--gold2);font-size:18px}
+.felt{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:14px;border-radius:44px;
+  background:radial-gradient(120% 100% at 50% 40%,#17734a,#0b4a2d);border:3px solid var(--gold);box-shadow:inset 0 0 0 5px #3a1a0c,inset 0 0 0 6px rgba(216,180,90,.6),inset 0 6px 24px rgba(0,0,0,.55),0 6px 16px rgba(0,0,0,.45);--cw:clamp(52px,15vw,84px)}
+.hand{--cw:clamp(66px,22vw,104px);min-height:calc(var(--cw)*1.65)}
+.hand .cd.ok{cursor:pointer}
+.hand .cd.ok:hover{transform:translateY(-6px)}
+.hand.wait .cd{filter:drop-shadow(1px 3px 3px rgba(0,0,0,.35)) brightness(.85)}
+.cd.cap{outline:4px solid var(--gold2);outline-offset:1px;border-radius:9%}
+.cd.new{animation:drop .3s ease-out}
+@keyframes drop{from{transform:translateY(-14px) scale(1.05);opacity:.3}}
+.pile{position:relative}
+.pile .cnt{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);white-space:nowrap;text-align:center;color:var(--gold2);font-weight:700;font-size:15px}
+.pile .tr{position:absolute;left:45%;top:12%;transform:rotate(90deg);z-index:-1}
+.score{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(0,0,0,.35);border:1px solid var(--gold);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px;color:#f5ead0;white-space:nowrap}
+.chip.hl{background:var(--gold);color:var(--ink)}
+.big{font:700 clamp(26px,8vw,40px)/1 Cinzel,serif;color:var(--gold2);text-shadow:0 2px 4px rgba(0,0,0,.5);text-align:center}
+.flash{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font:700 clamp(44px,14vw,80px)/1 Cinzel,serif;pointer-events:none;z-index:9000;
+  background:linear-gradient(90deg,#009246 0 36%,#fff 36% 64%,#ce2b37 64%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px var(--gold2);
+  animation:pop 1.2s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+
+/* ---- Scala 40 ---- */
+.felt.col{flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;overflow-y:auto;gap:6px;border-radius:30px;padding:14px 12px}
+.mlab{font:700 14px Cinzel,serif;color:var(--gold2);text-align:center;letter-spacing:.04em}
+.melds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:30px}
+.meld{display:flex;padding:4px 6px;border-radius:8px;background:rgba(0,0,0,.22);--cw:clamp(30px,8.5vw,44px)}
+.meld .cd+.cd{margin-left:calc(var(--cw)*-.42)}
+.meld.pend{outline:2px dashed var(--gold2);outline-offset:1px}
+.meld.tap{cursor:pointer;box-shadow:0 0 0 1.5px rgba(243,220,149,.7)}
+.empty{font-style:italic;opacity:.6;font-size:15px}
+.s4hand{--cw:clamp(40px,12.3vw,66px);gap:4px;row-gap:8px;min-height:0;flex:none}
+.cd.pick{transform:translateY(-10px);outline:3px solid var(--gold2);border-radius:9%}
+.cd.glow{outline:3px solid var(--gold2);outline-offset:2px;border-radius:9%;cursor:pointer}
+#s4Felt .pile .cd{--cw:clamp(44px,12vw,62px)}
+#s4Nav button{padding:0 8px;font-size:15px}
+
+/* ---- Dialog ---- */
+.ov{position:fixed;inset:0;background:rgba(10,2,4,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:99999}
+.ov.on{display:flex}
+.dlg{background:var(--paper);color:var(--ink);border-radius:6px;padding:24px 22px;max-width:360px;width:100%;text-align:center;
+  border:2px solid var(--gold);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6.5px var(--gold),0 20px 50px rgba(0,0,0,.6);max-height:90vh;overflow-y:auto}
+.dlg h2{font:700 30px/1.05 Cinzel,serif;margin:0 0 10px;color:var(--vel)}
+.dlg p{margin:0 0 16px;font-size:18px}
+.dlg table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:17px}
+.dlg td,.dlg th{padding:4px 6px;border-bottom:1px solid #d8cfbd}
+.dlg td:not(:first-child),.dlg th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;width:22%}
+.dlg td:first-child{text-align:left}
+.dlg tr.sum td{font-weight:700;border-bottom:0}
+.dlg .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dlg .btns button{flex:1 1 40%}
+
+.dlg .rules{text-align:left;font-size:17px;margin:0 0 16px}
+.chk{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;margin:-4px 0 14px}
+.chk input{width:20px;height:20px;accent-color:var(--vel)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Menü -->
+<section class="view on" id="v-hub">
+  <div class="hero velvet"><svg class="mask" viewBox="0 0 200 110" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6e3a6"/><stop offset=".5" stop-color="#d8b45a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient></defs>
+<path d="M100 18c-40-22-88-14-96 8c-6 18 6 50 34 58c22 6 44-6 62-22c18 16 40 28 62 22c28-8 40-40 34-58c-8-22-56-30-96-8z" fill="url(#mg)" stroke="#6e521a" stroke-width="2"/>
+<path d="M34 46c10-12 34-14 46-2c-10 14-36 16-46 2zM166 46c-10-12-34-14-46-2c10 14 36 16 46 2z" fill="#2a0a10"/>
+<path d="M100 26c-6 10-6 26 0 36c6-10 6-26 0-36z" fill="#5c0f1f"/>
+<g fill="none" stroke="#6e521a" stroke-width="1.6"><path d="M20 28q20-14 50-6M180 28q-20-14-50-6"/><path d="M60 78q8 6 20 2M140 78q-8 6-20 2"/></g>
+<path d="M150 18c10-22 40-20 46-6c-14-2-30 2-40 14z" fill="#5c0f1f" stroke="#d8b45a" stroke-width="1.5"/><path d="M158 12c4-10 18-14 26-10" stroke="#f3dc95" stroke-width="1.2" fill="none"/>
+<circle cx="100" cy="66" r="4" fill="#5c0f1f" stroke="#f3dc95"/></svg><h1 class="tri">Giochi d'Italia</h1><svg class="orn" viewBox="0 0 220 14" aria-hidden="true"><path d="M0 7h92M128 7h92" stroke="#d8b45a" stroke-width="1.2"/><path d="M110 1l6 6-6 6-6-6z" fill="#d8b45a"/><circle cx="96" cy="7" r="2" fill="#d8b45a"/><circle cx="124" cy="7" r="2" fill="#d8b45a"/></svg><p>Casinò · Klassische italienische Spiele</p></div>
+  <div class="wave"></div>
+  <div class="games" id="games"></div>
+</section>
+
+<!-- Mahjong -->
+<section class="view" id="v-mahjong">
+  <div class="top velvet"><button class="back" data-go="hub" aria-label="Zurück zum Menü">‹</button><h2 class="tri">Mahjong</h2>
+    <div class="stats"><div><span id="mjPairs">72</span><small>Paare</small></div><div><span id="mjTime">0:00</span><small>Zeit</small></div></div></div>
+  <div class="wave"></div>
+  <div class="area" id="mjArea"><div id="mjBoard"></div></div>
+  <div class="msg" id="mjMsg"></div>
+  <nav><button id="mjNew">Neu</button><button id="mjHint">Tipp</button><button id="mjUndo" class="ghost">Zurück</button><button id="mjShuf" class="ghost">Mischen</button></nav>
+</section>
+
+<!-- Scopa -->
+<section class="view" id="v-scopa">
+  <div class="top velvet"><button class="back" data-go="hub" aria-label="Zurück zum Menü">‹</button><h2 class="tri">Scopa</h2>
+    <div class="stats"><div><span id="scP">0</span><small>Du</small></div><div><span id="scC">0</span><small>CPU</small></div></div></div>
+  <div class="wave"></div>
+  <div class="tbl">
+    <div class="crow opp" id="scOpp"></div>
+    <div class="score" id="scInfo"></div>
+    <div class="felt" id="scTbl"></div>
+    <div class="msg" id="scMsg"></div>
+    <div class="crow hand" id="scMe"></div>
+  </div>
+  <nav><button id="scNew">Neue Partie</button><button id="scRules" class="ghost">Regeln</button></nav>
+</section>
+
+<!-- Briscola -->
+<section class="view" id="v-briscola">
+  <div class="top velvet"><button class="back" data-go="hub" aria-label="Zurück zum Menü">‹</button><h2 class="tri">Briscola</h2>
+    <div class="stats"><div><span id="brP">0</span><small>Du</small></div><div><span id="brC">0</span><small>CPU</small></div></div></div>
+  <div class="wave"></div>
+  <div class="tbl">
+    <div class="crow opp" id="brOpp"></div>
+    <div class="felt" id="brMid"></div>
+    <div class="msg" id="brMsg"></div>
+    <div class="crow hand" id="brMe"></div>
+  </div>
+  <nav><button id="brNew">Neue Partie</button><button id="brRules" class="ghost">Regeln</button></nav>
+</section>
+
+<!-- Sette e mezzo -->
+<section class="view" id="v-settemezzo">
+  <div class="top velvet"><button class="back" data-go="hub" aria-label="Zurück zum Menü">‹</button><h2 class="tri">Sette e mezzo</h2>
+    <div class="stats"><div><span id="smChips">100</span><small>Chips</small></div></div></div>
+  <div class="wave"></div>
+  <div class="tbl">
+    <div class="who">Banco <b id="smBT"></b></div>
+    <div class="crow" id="smBank" style="--cw:clamp(56px,17vw,90px);min-height:calc(var(--cw)*1.6)"></div>
+    <div class="felt" id="smMid" style="flex:0 0 auto;min-height:0"></div>
+    <div class="crow hand" id="smMe"></div>
+    <div class="who">Du <b id="smPT"></b></div>
+  </div>
+  <div class="msg" id="smMsg"></div>
+  <nav id="smNav"></nav>
+</section>
+
+<!-- Scala 40 -->
+<section class="view" id="v-scala40">
+  <div class="top velvet"><button class="back" data-go="hub" aria-label="Zurück zum Menü">‹</button><h2 class="tri">Scala 40</h2>
+    <div class="stats"><div><span id="s4P">0</span><small>Du</small></div><div><span id="s4C">0</span><small>CPU</small></div></div></div>
+  <div class="wave"></div>
+  <div class="tbl">
+    <div class="score" id="s4Opp"></div>
+    <div class="felt col" id="s4Felt"></div>
+    <div class="msg" id="s4Msg"></div>
+    <div class="crow s4hand" id="s4Me"></div>
+  </div>
+  <nav id="s4Nav"></nav>
+</section>
+
+<div class="ov" id="ov"><div class="dlg"><h2 id="ovT"></h2><div id="ovP"></div><div class="btns" id="ovB"></div></div></div>
+
+<script src="js/core.js"></script>
+<script src="js/mahjong.js"></script>
+<script src="js/scopa.js"></script>
+<script src="js/briscola.js"></script>
+<script src="js/settemezzo.js"></script>
+<script src="js/scala40.js"></script>
+<script src="js/hub.js"></script>
+</body>
+</html>
