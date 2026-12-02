@@ -12,6 +12,8 @@
       pic: pos([[cardEl({ s: 's', r: 10, id: 's10' }, ''), 6, 6, -9], [cardEl({ s: 'b', r: 3, id: 'b3' }, ''), 38, 6, 9]]) },
     { id: 'scala40', name: 'Scala 40', tag: 'Rommé · gegen den Computer', text: 'Scale und Tris sammeln, mit 40 Punkten eröffnen und als Erster alle Karten loswerden.',
       pic: pos([[s40Card({ s: 'h', r: 7, id: 'h7' }), 0, 8, -14], [s40Card({ s: 'h', r: 8, id: 'h8' }), 22, 4, 0], [s40Card({ s: 'h', r: 9, id: 'h9' }), 44, 8, 14]]) },
+    { id: 'tavola', name: 'Tavola Reale', tag: 'Backgammon · gegen den Computer', text: 'Das königliche Brettspiel: würfeln, Steine schlagen und als Erster alle 15 abtragen.',
+      pic: '<svg viewBox="0 0 96 96" style="position:absolute;inset:0;width:96px"><rect x="4" y="10" width="88" height="76" rx="8" fill="#4a2a14" stroke="#d8b45a"/><rect x="10" y="16" width="76" height="64" fill="#0f5132"/><path d="M12 16l7 28 7-28zM26 16l7 28 7-28z" fill="#7a1a2c"/><path d="M56 80l7-28 7 28zM70 80l7-28 7 28z" fill="#e9d8b0"/><circle cx="19" cy="24" r="6" fill="#fffaf0" stroke="#8a6a24"/><circle cx="19" cy="36" r="6" fill="#fffaf0" stroke="#8a6a24"/><circle cx="77" cy="72" r="6" fill="#1d1414" stroke="#8a6a24"/><rect x="40" y="40" width="14" height="14" rx="3" fill="#fffaf0" stroke="#d8b45a"/><circle cx="44" cy="44" r="1.6" fill="#2a0a10"/><circle cx="50" cy="50" r="1.6" fill="#2a0a10"/></svg>' },
     { id: 'settemezzo', name: 'Sette e mezzo', tag: 'Kartenspiel · gegen den Banco', text: 'So nah wie möglich an 7½ – aber bloß nicht darüber.',
       pic: pos([[cardEl({ s: 'c', r: 7, id: 'c7' }, ''), 6, 6, -9], [cardEl({ s: 'd', r: 9, id: 'd9' }, ''), 38, 6, 9]]) }
   ];
